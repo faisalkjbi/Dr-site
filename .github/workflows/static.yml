@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Salaar Ghafoor - Physiotherapist | Shifa International Hospital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, #1a5276, #2c3e50);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+            color: #3498db;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 82, 118, 0.95), rgba(44, 62, 80, 0.95));
+            color: white;
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hospital-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hospital-badge img {
+            height: 30px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(46, 204, 113, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.5);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-call {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        /* About Doctor Section */
+        .about-doctor {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .doctor-image-container {
+            text-align: center;
+        }
+
+        .doctor-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #1a5276, #2c3e50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border: 5px solid #3498db;
+        }
+
+        .doctor-details h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-details .specialty {
+            font-size: 1.3rem;
+            color: #3498db;
+            margin-bottom: 1.5rem;
+        }
+
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .credential-badge {
+            background: linear-gradient(135deg, #f8f9fa, #ecf0f1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .credential-badge .icon {
+            font-size: 1.5rem;
+        }
+
+        .doctor-details p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa, #ecf0f1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid #3498db;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        /* Appointment Section */
+        .appointment {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #2c3e50, #1a5276);
+            color: white;
+        }
+
+        .appointment .section-title {
+            color: white;
+        }
+
+        .appointment .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .appointment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .appointment-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .appointment-form input,
+        .appointment-form select,
+        .appointment-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            color: #333;
+        }
+
+        .appointment-form input:focus,
+        .appointment-form select:focus,
+        .appointment-form textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.2);
+        }
+
+        .appointment-form .btn-primary {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 18px;
+            font-size: 1.1rem;
+        }
+
+        .booked-appointments {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .booked-appointments h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .appointments-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .appointment-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #2ecc71;
+        }
+
+        .appointment-item .time {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        .appointment-item .patient {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .no-appointments {
+            text-align: center;
+            padding: 30px;
+            opacity: 0.7;
+        }
+
+        /* Time Slots */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .time-slot {
+            padding: 12px;
+            text-align: center;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .time-slot:hover:not(.booked) {
+            border-color: #3498db;
+            background: #ebf5fb;
+        }
+
+        .time-slot.selected {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .time-slot.booked {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            display: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 1rem;
+            animation: fadeIn 0.5s;
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            min-width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-item h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-item p {
+            color: #7f8c8d;
+            line-height: 1.8;
+        }
+
+        .info-item a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+
+        .quick-contact-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+
+        .quick-contact-btns a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .quick-contact-btns .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        .quick-contact-btns .call-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .quick-contact-btns .sms-btn {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+
+        .quick-contact-btns a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .map {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Schedule Section */
+        .schedule {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .schedule-table {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .schedule-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .schedule-table th {
+            background: linear-gradient(135deg, #1a5276, #2c3e50);
+            color: white;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .schedule-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schedule-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-available {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .status-closed {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a252f, #2c3e50);
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: #3498db;
+        }
+
+        .footer-section p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #3498db;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #3498db;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .appointment-container {
+                grid-template-columns: 1fr;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #1a5276, #2c3e50);
+                flex-direction: column;
+                padding: 1rem 0;
+                text-align: center;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                padding: 10px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .doctor-image {
+                width: 200px;
+                height: 200px;
+                font-size: 5rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .admin-content {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .admin-header h2 {
+            color: #2c3e50;
+        }
+
+        .close-admin {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .admin-appointments {
+            width: 100%;
+        }
+
+        .admin-appointment-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .admin-appointment-card .info h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .admin-appointment-card .info p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🏥</span>
+                Dr. Salaar Ghafoor - Physiotherapist
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#appointment">Book Appointment</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hospital-badge">
+                    🏥 Shifa International Hospital, Islamabad
+                </div>
+                <h1>Dr. Salaar Ghafoor</h1>
+                <p class="subtitle">Physiotherapist</p>
+                <p>BS Physical Therapy - Shifa Tameer-e-Millat University</p>
+                <p style="margin-bottom: 2rem;">Expert in Pain Management, Rehabilitation & Sports Injuries</p>
+                <a href="#appointment" class="btn-primary">📅 Book Appointment</a>
+                <a href="https://wa.me/923325597294" target="_blank" class="btn-primary btn-whatsapp">💬 WhatsApp</a>
+                <a href="tel:+923325597294" class="btn-primary btn-call">📞 Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Doctor Section -->
+    <section id="about" class="about-doctor">
+        <div class="container">
+            <div class="about-grid">
+                <div class="doctor-image-container fade-in">
+                    <div class="doctor-image"></div>
+                </div>
+                <div class="doctor-details fade-in">
+                    <h2>Dr. Salaar Ghafoor</h2>
+                    <p class="specialty">Physiotherapist</p>
+                    <div class="credentials">
+                        <div class="credential-badge">
+                            <span class="icon">🎓</span>
+                            <div>
+                                <strong>BS Physical Therapy</strong><br>
+                                <small>Shifa Tameer-e-Millat University</small>
+                            </div>
+                        </div>
+                        <div class="credential-badge">
+                            <span class="icon">⏱️</span>
+                            <div>
+                                <strong>2 Years</strong><br>
+                                <small>Experience</small>
+                            </div>
+                        </div>
+                        <div class="credential-badge">
+                            <span class="icon">🏥</span>
+                            <div>
+                                <strong>Shifa International</strong><br>
+                                <small>Hospital, Islamabad</small>
+                            </div>
+                        </div>
+                    </div>
+                    <p>
+                        Dr. Salaar Ghafoor is a dedicated physiotherapist specializing in musculoskeletal rehabilitation, 
+                        pain management, and sports injury recovery. With expertise from Shifa Tameer-e-Millat University 
+                        and hands-on experience at Shifa International Hospital, he provides comprehensive physiotherapy 
+                        services to help patients recover and improve their quality of life.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Physiotherapy Services</h2>
+            <p class="section-subtitle">Comprehensive rehabilitation and pain management solutions</p>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="icon">🦴</div>
+                    <h3>Musculoskeletal Therapy</h3>
+                    <p>Treatment for bone, joint, and muscle disorders including arthritis, fractures, and postural problems</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="icon">🏃</div>
+                    <h3>Sports Injury Rehabilitation</h3>
+                    <p>Specialized treatment for sports-related injuries, sprains, strains, and athletic performance optimization</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="icon">🧠</div>
+                    <h3>Neurological Rehabilitation</h3>
+                    <p>Therapy for stroke, paralysis, Parkinson's disease, and other neurological conditions</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="icon">💆</div>
+                    <h3>Back & Neck Pain Treatment</h3>
+                    <p>Relief from chronic back pain, neck stiffness, sciatica, and spinal disorders</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="icon">🦿</div>
+                    <h3>Post-Surgery Rehabilitation</h3>
+                    <p>Recovery programs after orthopedic surgeries, joint replacements, and ligament repairs</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="icon">🧘</div>
+                    <h3>Manual Therapy</h3>
+                    <p>Hands-on techniques including massage, mobilization, and manipulation for pain relief</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="icon">⚡</div>
+                    <h3>Electrotherapy</h3>
+                    <p>TENS, ultrasound therapy, and electrical stimulation for pain management and healing</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="icon">🏋️</div>
+                    <h3>Exercise Therapy</h3>
+                    <p>Customized exercise programs for strength, flexibility, and functional improvement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="schedule">
+        <div class="container">
+            <h2 class="section-title">Clinic Schedule</h2>
+            <p class="section-subtitle">Shifa International Hospital, Islamabad</p>
+            <div class="schedule-table fade-in">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Timing</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td>9:00 AM - 5:00 PM</td>
+                            <td class="status-available">✓ Available</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>9:00 AM - 5:00 PM</td>
+                            <td class="status-available">✓ Available</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>9:00 AM - 5:00 PM</td>
+                            <td class="status-available">✓ Available</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>9:00 AM - 5:00 PM</td>
+                            <td class="status-available">✓ Available</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>9:00 AM - 5:00 PM</td>
+                            <td class="status-available">✓ Available</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>9:00 AM - 2:00 PM</td>
+                            <td class="status-available">✓ Available</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>Closed</td>
+                            <td class="status-closed">✗ Closed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="appointment">
+        <div class="container">
+            <h2 class="section-title">Book an Appointment</h2>
+            <p class="section-subtitle">Schedule your visit with Dr. Salaar Ghafoor</p>
+            <div class="appointment-container">
+                <form id="appointmentForm" class="appointment-form fade-in">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name *</label>
+                        <input type="text" id="patientName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhone">Phone Number *</label>
+                        <input type="tel" id="patientPhone" placeholder="03XX-XXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientEmail">Email (Optional)</label>
+                        <input type="email" id="patientEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate">Select Date *</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Time Slot *</label>
+                        <div class="time-slots" id="timeSlots">
+                            <!-- Time slots will be generated by JavaScript -->
+                        </div>
+                        <input type="hidden" id="selectedTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="condition">Condition/Problem</label>
+                        <textarea id="condition" placeholder="Describe your condition or symptoms..." rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">📅 Book Appointment via SMS/WhatsApp</button>
+                    <div class="message" id="formMessage"></div>
+                </form>
+
+                <div class="booked-appointments fade-in">
+                    <h3>📋 Today's Appointments</h3>
+                    <div class="appointments-list" id="appointmentsList">
+                        <div class="no-appointments">
+                            <p>No appointments booked yet for selected date.</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button onclick="openAdminPanel()" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                            🔐 Doctor Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Get in touch with Dr. Salaar Ghafoor</p>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Shifa International Hospital<br>Sector H-8/4, Islamabad, Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p><a href="tel:+923325597294">+92 332 5597294</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">💬</div>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p><a href="https://wa.me/923325597294">+92 332 5597294</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p><a href="mailto:hf0426433@gmail.com">hf0426433@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">⏰</div>
+                        <div>
+                            <h3>Working Hours</h3>
+                            <p>Mon - Fri: 9:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 2:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-contact-btns">
+                        <a href="https://wa.me/923325597294" target="_blank" class="whatsapp-btn">
+                            💬 Chat on WhatsApp
+                        </a>
+                        <a href="tel:+923325597294" class="call-btn">
+                            📞 Call Now
+                        </a>
+                        <a href="sms:+923325597294" class="sms-btn">
+                            📱 Send SMS
+                        </a>
+                    </div>
+                </div>
+                <div class="map fade-in">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3318.8889456445877!2d73.04667731520168!3d33.70519398070376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbf85c6bbac57%3A0x519efa25af5b5f6f!2sShifa%20International%20Hospital!5e0!3m2!1sen!2s!4v1699999999999!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>👨‍⚕️ Dr. Salaar Ghafoor</h3>
+                    <p>Physiotherapist</p>
+                    <p>Shifa International Hospital, Islamabad</p>
+                    <div class="social-links">
+                        <a href="https://wa.me/923325597294" target="_blank">💬</a>
+                        <a href="mailto:hf0426433@gmail.com">✉️</a>
+                        <a href="tel:+923325597294">📞</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#home">Home</a></p>
+                    <p><a href="#about">About</a></p>
+                    <p><a href="#services">Services</a></p>
+                    <p><a href="#appointment">Book Appointment</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <p>Musculoskeletal Therapy</p>
+                    <p>Sports Rehabilitation</p>
+                    <p>Back & Neck Pain</p>
+                    <p>Post-Surgery Rehab</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📞 +92 332 5597294</p>
+                    <p>✉️ hf0426433@gmail.com</p>
+                    <p>📍 Shifa International Hospital, H-8/4, Islamabad</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Dr. Salaar Ghafoor - Physiotherapist. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2>🔐 Doctor's Appointment Panel</h2>
+                <button class="close-admin" onclick="closeAdminPanel()">✕ Close</button>
+            </div>
+            <div id="adminLogin" style="text-align: center; padding: 30px;">
+                <h3 style="margin-bottom: 20px;">Enter Password</h3>
+                <input type="password" id="adminPassword" placeholder="Password" style="padding: 15px; width: 250px; border-radius: 5px; border: 1px solid #ddd; margin-bottom: 15px;">
+                <br>
+                <button onclick="verifyAdmin()" class="btn-primary" style="padding: 12px 30px;">Login</button>
+                <p id="adminError" style="color: #e74c3c; margin-top: 10px;"></p>
+            </div>
+            <div id="adminDashboard" style="display: none;">
+                <h3 style="margin-bottom: 20px;">All Appointments</h3>
+                <div id="allAppointments" class="admin-appointments">
+                    <!-- Appointments will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Appointments Storage
+        let appointments = JSON.parse(localStorage.getItem('drSalaarAppointments')) || [];
+
+        // Time slots
+        const timeSlots = [
+            '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM',
+            '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
+            '02:00 PM', '02:30 PM', '03:00 PM', '03:30 PM',
+            '04:00 PM', '04:30 PM'
+        ];
+
+        const saturdayTimeSlots = [
+            '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM',
+            '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
+            '01:00 PM', '01:30 PM'
+        ];
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('appointmentDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.value = today;
+
+        // Generate time slots
+        function generateTimeSlots(date) {
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            timeSlotsContainer.innerHTML = '';
+            
+            const selectedDate = new Date(date);
+            const dayOfWeek = selectedDate.getDay();
+            
+            // Sunday - closed
+            if (dayOfWeek === 0) {
+                timeSlotsContainer.innerHTML = '<p style="color: #e74c3c; grid-column: 1/-1; text-align: center;">Clinic is closed on Sundays</p>';
+                return;
+            }
+            
+            const slotsToUse = dayOfWeek === 6 ? saturdayTimeSlots : timeSlots;
+            const bookedSlots = getBookedSlots(date);
+            
+            slotsToUse.forEach(time => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot';
+                slot.textContent = time;
+                
+                if (bookedSlots.includes(time)) {
+                    slot.classList.add('booked');
+                    slot.title = 'Already booked';
+                } else {
+                    slot.addEventListener('click', () => selectTimeSlot(slot, time));
+                }
+                
+                timeSlotsContainer.appendChild(slot);
+            });
+        }
+
+        function getBookedSlots(date) {
+            return appointments
+                .filter(apt => apt.date === date)
+                .map(apt => apt.time);
+        }
+
+        function selectTimeSlot(element, time) {
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            document.getElementById('selectedTime').value = time;
+        }
+
+        // Update time slots when date changes
+        dateInput.addEventListener('change', (e) => {
+            generateTimeSlots(e.target.value);
+            updateAppointmentsList(e.target.value);
+        });
+
+        // Initial load
+        generateTimeSlots(today);
+        updateAppointmentsList(today);
+
+        // Update appointments list
+        function updateAppointmentsList(date) {
+            const listContainer = document.getElementById('appointmentsList');
+            const dateAppointments = appointments.filter(apt => apt.date === date);
+            
+            if (dateAppointments.length === 0) {
+                listContainer.innerHTML = '<div class="no-appointments"><p>No appointments booked for this date.</p></div>';
+                return;
+            }
+            
+            listContainer.innerHTML = dateAppointments
+                .sort((a, b) => a.time.localeCompare(b.time))
+                .map(apt => `
+                    <div class="appointment-item">
+                        <div class="time">🕐 ${apt.time}</div>
+                        <div class="patient">👤 ${apt.name}</div>
+                    </div>
+                `).join('');
+        }
+
+        // Form Submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('patientName').value;
+            const phone = document.getElementById('patientPhone').value;
+            const email = document.getElementById('patientEmail').value;
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('selectedTime').value;
+            const condition = document.getElementById('condition').value;
+            
+            const messageDiv = document.getElementById('formMessage');
+            
+            // Validate time slot
+            if (!time) {
+                messageDiv.textContent = '❌ Please select a time slot!';
+                messageDiv.className = 'message error';
+                messageDiv.style.display = 'block';
+                return;
+            }
+            
+            // Check if slot is already booked
+            const isBooked = appointments.some(apt => apt.date === date && apt.time === time);
+            if (isBooked) {
+                messageDiv.textContent = '❌ This time slot is already booked! Please select another time.';
+                messageDiv.className = 'message error';
+                messageDiv.style.display = 'block';
+                return;
+            }
+            
+            // Save appointment
+            const appointment = {
+                id: Date.now(),
+                name,
+                phone,
+                email,
+                date,
+                time,
+                condition,
+                createdAt: new Date().toISOString()
+            };
+            
+            appointments.push(appointment);
+            localStorage.setItem('drSalaarAppointments', JSON.stringify(appointments));
+            
+            // Format date for display
+            const formattedDate = new Date(date).toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Create SMS/WhatsApp message
+            const smsMessage = `New Appointment Request:
+Patient: ${name}
+Phone: ${phone}
+Date: ${formattedDate}
+Time: ${time}
+Condition: ${condition || 'Not specified'}`;
+            
+            const whatsappMessage = encodeURIComponent(`*New Appointment Request*\n\n👤 *Patient:* ${name}\n📞 *Phone:* ${phone}\n📅 *Date:* ${formattedDate}\n🕐 *Time:* ${time}\n📋 *Condition:* ${condition || 'Not specified'}`);
+            
+            // Show success message
+            messageDiv.innerHTML = `
+                ✅ Appointment Booked Successfully!<br><br>
+                📅 ${formattedDate} at ${time}<br><br>
+                <strong>Send confirmation to doctor:</strong><br><br>
+                <a href="https://wa.me/923325597294?text=${whatsappMessage}" target="_blank" style="color: white; background: #25D366; padding: 10px 20px; border-radius: 5px; text-decoration: none; display: inline-block; margin: 5px;">💬 Send via WhatsApp</a>
+                <a href="sms:+923325597294?body=${encodeURIComponent(smsMessage)}" style="color: white; background: #9b59b6; padding: 10px 20px; border-radius: 5px; text-decoration: none; display: inline-block; margin: 5px;">📱 Send via SMS</a>
+            `;
+            messageDiv.className = 'message success';
+            messageDiv.style.display = 'block';
+            
+            // Update UI
+            generateTimeSlots(date);
+            updateAppointmentsList(date);
+            
+            // Reset form
+            this.reset();
+            dateInput.value = date;
+            document.getElementById('selectedTime').value = '';
+        });
+
+        // Admin Panel Functions
+        function openAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function verifyAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            // Simple password - you can change this
+            if (password === 'salar123') {
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                loadAllAppointments();
+            } else {
+                document.getElementById('adminError').textContent = 'Incorrect password!';
+            }
+        }
+
+        function loadAllAppointments() {
+            const container = document.getElementById('allAppointments');
+            
+            if (appointments.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">No appointments yet.</p>';
+                return;
+            }
+            
+            const sortedAppointments = [...appointments].sort((a, b) => {
+                const dateCompare = a.date.localeCompare(b.date);
+                if (dateCompare !== 0) return dateCompare;
+                return a.time.localeCompare(b.time);
+            });
+            
+            container.innerHTML = sortedAppointments.map(apt => {
+                const formattedDate = new Date(apt.date).toLocaleDateString('en-US', {
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric'
+                });
+                return `
+                    <div class="admin-appointment-card">
+                        <div class="info">
+                            <h4>👤 ${apt.name}</h4>
+                            <p>📞 ${apt.phone}</p>
+                        </div>
+                        <div class="info">
+                            <h4>📅 ${formattedDate}</h4>
+                            <p>🕐 ${apt.time}</p>
+                        </div>
+                        <div class="info">
+                            <h4>📋 Condition</h4>
+                            <p>${apt.condition || 'Not specified'}</p>
+                        </div>
+                        <button class="delete-btn" onclick="deleteAppointment(${apt.id})">🗑️ Delete</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteAppointment(id) {
+            if (confirm('Are you sure you want to delete this appointment?')) {
+                appointments = appointments.filter(apt => apt.id !== id);
+                localStorage.setItem('drSalaarAppointments', JSON.stringify(appointments));
+                loadAllAppointments();
+                
+                const date = document.getElementById('appointmentDate').value;
+                generateTimeSlots(date);
+                updateAppointmentsList(date);
+            }
+        }
+
+        // Scroll Animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(element => observer.observe(element));
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
